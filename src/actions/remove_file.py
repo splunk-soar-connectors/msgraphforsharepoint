@@ -28,7 +28,8 @@ class RemoveFileParams(Params):
     file_name: str = Param(description="File name to remove")
     file_path: str = Param(description="Folder path on site")
     drive_id: str | None = Param(
-        description="The file is searched in this drive. If no drive is specified, the default drive will be used"
+        description="The file is searched in this drive. If no drive is specified, the default drive will be used",
+        cef_types=["sharepoint drive id"],
     )
 
 

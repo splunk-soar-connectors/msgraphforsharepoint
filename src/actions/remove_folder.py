@@ -27,7 +27,8 @@ from ..asset import Asset
 class RemoveFolderParams(Params):
     folder_path: str = Param(description="Folder path on site")
     drive_id: str | None = Param(
-        description="The file is searched in this drive. If no drive is specified, the default drive will be used"
+        description="The file is searched in this drive. If no drive is specified, the default drive will be used",
+        cef_types=["sharepoint drive id"],
     )
 
 
