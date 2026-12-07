@@ -1,6 +1,6 @@
 [project]
 name = "msgraphforsharepoint"
-version = "1.5.7"
+version = "2.0.0"
 description = "This app connects to SharePoint using the MS Graph API to support investigate and generic actions"
 license = "Copyright (c) 2022-2026 Splunk Inc."
 requires-python = ">=3.13, <3.16, !=3.14.*"
