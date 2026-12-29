@@ -17,13 +17,12 @@ import warnings
 
 import pytest
 
-from src.actions.add_item import AddItemOutput, FieldsOutput as AddItemFieldsOutput
+from src.actions.add_item import AddItemOutput
+from src.actions.add_item import FieldsOutput as AddItemFieldsOutput
 from src.actions.get_file import GetFileSummary
 from src.actions.get_list import FieldsOutput as GetListFieldsOutput
-from src.actions.update_item import (
-    FieldsOutput as UpdateItemFieldsOutput,
-    UpdateItemOutput,
-)
+from src.actions.update_item import FieldsOutput as UpdateItemFieldsOutput
+from src.actions.update_item import UpdateItemOutput
 
 
 @pytest.mark.parametrize("output_model", [AddItemOutput, UpdateItemOutput])

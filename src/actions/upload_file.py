@@ -19,13 +19,13 @@ from typing import BinaryIO
 
 from pydantic import ValidationError
 from soar_sdk.abstract import SOARClient
-from soar_sdk.auth import OAuthClientError
 from soar_sdk.action_results import (
     ActionOutput,
     ActionResult,
     OutputField,
     PermissiveActionOutput,
 )
+from soar_sdk.auth import OAuthClientError
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
 

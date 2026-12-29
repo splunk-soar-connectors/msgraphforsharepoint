@@ -16,15 +16,15 @@
 from __future__ import annotations
 
 import time
-
-import httpx
 from typing import TYPE_CHECKING
 from urllib.parse import urlencode
 
-from .auth import get_graph_client
-from .graph_response import GraphResponseError, get_graph_response
+import httpx
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
+
+from .auth import get_graph_client
+from .graph_response import GraphResponseError, get_graph_response
 
 if TYPE_CHECKING:
     from soar_sdk.abstract import SOARClient

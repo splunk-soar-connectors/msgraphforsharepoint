@@ -13,7 +13,7 @@
 # limitations under the License.
 """Typed asset configuration for Microsoft Graph for SharePoint."""
 
-from soar_sdk.asset import BaseAsset, AssetField, FieldCategory
+from soar_sdk.asset import AssetField, BaseAsset, FieldCategory
 
 
 class Asset(BaseAsset):

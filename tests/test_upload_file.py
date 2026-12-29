@@ -23,8 +23,8 @@ import httpx
 import pytest
 
 from src.actions.upload_file import (
-    _ReplayableFileChunks,
     _file_chunks,
+    _ReplayableFileChunks,
     _upload_endpoint,
 )
 

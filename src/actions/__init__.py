@@ -14,21 +14,24 @@
 """Explicit registration for ordinary SharePoint connector actions."""
 
 from soar_sdk.app import App
+
+from .add_item import ListItemSummary as AddItemSummary
+from .add_item import add_item
 from .copy_drive_item import copy_drive_item
 from .create_folder import create_folder
-from .folder_items import list_folder_items, FolderItemsSummary
-from .drives import list_drives, DrivesSummary
-from .drive_children import list_drive_children, DriveChildrenSummary
-from .sites import list_sites, SitesSummary
-from .list_lists import list_lists, ListListsSummary
-from .get_list import get_list, GetListSummary
-from .add_item import add_item, ListItemSummary as AddItemSummary
-from .update_item import update_item, ListItemSummary as UpdateItemSummary
-from .get_file import get_file, GetFileSummary
-from .upload_file import upload_file, UploadFileSummary
+from .drive_children import DriveChildrenSummary, list_drive_children
+from .drives import DrivesSummary, list_drives
+from .folder_items import FolderItemsSummary, list_folder_items
+from .get_file import GetFileSummary, get_file
+from .get_list import GetListSummary, get_list
+from .list_lists import ListListsSummary, list_lists
+from .make_request import make_request
 from .remove_file import remove_file
 from .remove_folder import remove_folder
-from .make_request import make_request
+from .sites import SitesSummary, list_sites
+from .update_item import ListItemSummary as UpdateItemSummary
+from .update_item import update_item
+from .upload_file import UploadFileSummary, upload_file
 
 
 def register_actions(app: App) -> App:
