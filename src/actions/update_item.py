@@ -73,12 +73,8 @@ class FieldsOutput(PermissiveActionOutput):
     ] = None
     ContentType: Annotated[str | None, OutputField()] = None
     Created: Annotated[str | None, OutputField()] = None
-    CurrentOwnerLookupId: Annotated[str | None, OutputField(example_values=["18"])] = (
-        None
-    )
-    DueDate: Annotated[
-        str | None, OutputField(example_values=["2023-08-05T07:00:00Z"])
-    ] = None
+    CurrentOwnerLookupId: Annotated[str | None, OutputField(example_values=["18"])] = None
+    DueDate: Annotated[str | None, OutputField(example_values=["2023-08-05T07:00:00Z"])] = None
     Edit: Annotated[str | None, OutputField()] = None
     EditorLookupId: Annotated[str | None, OutputField()] = None
     FolderChildCount: Annotated[str | None, OutputField()] = None
@@ -88,32 +84,20 @@ class FieldsOutput(PermissiveActionOutput):
     Manufacturer: Annotated[
         str | None, OutputField(example_values=["Test-Updated-Manufacturer"])
     ] = None
-    Model: Annotated[
-        str | None, OutputField(example_values=["Model of the Updated Asset"])
-    ] = None
+    Model: Annotated[str | None, OutputField(example_values=["Model of the Updated Asset"])] = None
     Modified: Annotated[str | None, OutputField()] = None
     OrderNumber: Annotated[str | None, OutputField(example_values=["2"])] = None
-    PreviousOwnerLookupId: Annotated[str | None, OutputField(example_values=["17"])] = (
-        None
-    )
-    PurchaseDate: Annotated[
-        str | None, OutputField(example_values=["2022-08-05T07:00:00Z"])
-    ] = None
+    PreviousOwnerLookupId: Annotated[str | None, OutputField(example_values=["17"])] = None
+    PurchaseDate: Annotated[str | None, OutputField(example_values=["2022-08-05T07:00:00Z"])] = None
     PurchasePrice: Annotated[float | None, OutputField(example_values=[1])] = None
     SerialNumber: Annotated[
         str | None, OutputField(example_values=["Test-SerialNumber-Updated"])
     ] = None
-    Status: Annotated[
-        str | None, OutputField(example_values=["Status of the Asset"])
-    ] = None
-    Title: Annotated[str | None, OutputField(example_values=["Test-Updated-Title"])] = (
-        None
-    )
+    Status: Annotated[str | None, OutputField(example_values=["Status of the Asset"])] = None
+    Title: Annotated[str | None, OutputField(example_values=["Test-Updated-Title"])] = None
     ComplianceFlags: Annotated[str | None, OutputField(alias="_ComplianceFlags")] = None
     ComplianceTag: Annotated[str | None, OutputField(alias="_ComplianceTag")] = None
-    ComplianceTagUserId: Annotated[
-        str | None, OutputField(alias="_ComplianceTagUserId")
-    ] = None
+    ComplianceTagUserId: Annotated[str | None, OutputField(alias="_ComplianceTagUserId")] = None
     ComplianceTagWrittenTime: Annotated[
         str | None, OutputField(alias="_ComplianceTagWrittenTime")
     ] = None
@@ -137,9 +121,9 @@ class ParentreferenceOutput(PermissiveActionOutput):
 
 
 class UpdateItemOutput(PermissiveActionOutput):
-    odata_context: Annotated[
-        str | None, OutputField(alias="@odata.context", cef_types=["url"])
-    ] = None
+    odata_context: Annotated[str | None, OutputField(alias="@odata.context", cef_types=["url"])] = (
+        None
+    )
     odata_etag: Annotated[str | None, OutputField(alias="@odata.etag")] = None
     contentType: ContenttypeOutput
     createdBy: CreatedbyOutput
@@ -156,9 +140,7 @@ class UpdateItemOutput(PermissiveActionOutput):
     webUrl: str = OutputField(cef_types=["url"])
 
 
-def update_item(
-    params: UpdateItemParams, soar: SOARClient, asset: Asset
-) -> UpdateItemOutput:
+def update_item(params: UpdateItemParams, soar: SOARClient, asset: Asset) -> UpdateItemOutput:
     """Update one list item with the existing legacy request contract."""
     try:
         list_id = encode_path_segment(params.list)
@@ -171,9 +153,7 @@ def update_item(
     endpoint = f"/sites/{asset.site_id}/lists/{list_id}/items/{item_id}"
     try:
         with get_graph_client(asset) as graph:
-            response = _request_graph(
-                graph, "PATCH", endpoint, content=params.item.encode("utf-8")
-            )
+            response = _request_graph(graph, "PATCH", endpoint, content=params.item.encode("utf-8"))
     except ActionFailure as exc:
         exc.set_action_name("update_item")
         return ActionResult(False, str(exc), params.model_dump(by_alias=True))

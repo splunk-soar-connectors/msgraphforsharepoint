@@ -75,9 +75,7 @@ from src.asset import Asset
         ),
         (
             "create_folder",
-            CreateFolderParams(
-                parent_item_id="bad/id", folder_name="test", drive_id=None
-            ),
+            CreateFolderParams(parent_item_id="bad/id", folder_name="test", drive_id=None),
             "site-id",
             "Invalid parent item ID:",
         ),
@@ -125,9 +123,7 @@ from src.asset import Asset
         ),
         (
             "make_request",
-            GraphMakeRequestParams(
-                http_method="GET", endpoint="https://example.com/v1.0/sites"
-            ),
+            GraphMakeRequestParams(http_method="GET", endpoint="https://example.com/v1.0/sites"),
             "site-id",
             "Endpoint must be a relative Microsoft Graph path",
         ),

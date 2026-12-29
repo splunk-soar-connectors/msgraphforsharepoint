@@ -54,9 +54,7 @@ def _next_page_link(next_link: object, seen_links: set[str]) -> str | None:
     if not next_link:
         return None
     if not isinstance(next_link, str) or next_link in seen_links:
-        raise ActionFailure(
-            "Rejected repeated or invalid Microsoft Graph pagination URL"
-        )
+        raise ActionFailure("Rejected repeated or invalid Microsoft Graph pagination URL")
     seen_links.add(next_link)
     return next_link
 

@@ -63,21 +63,13 @@ class FieldsOutput(PermissiveActionOutput):
     AssetType: Annotated[str | None, OutputField(example_values=["Laptop"])] = None
     Attachments: Annotated[bool | None, OutputField()] = None
     AuthorLookupId: Annotated[str | None, OutputField()] = None
-    Color: Annotated[str | None, OutputField(example_values=["Color of the Asset"])] = (
-        None
-    )
+    Color: Annotated[str | None, OutputField(example_values=["Color of the Asset"])] = None
     Complete: Annotated[bool | None, OutputField(example_values=[False])] = None
-    ConditionNotes: Annotated[
-        str | None, OutputField(example_values=["Note for the Asset"])
-    ] = None
+    ConditionNotes: Annotated[str | None, OutputField(example_values=["Note for the Asset"])] = None
     ContentType: Annotated[str | None, OutputField()] = None
     Created: Annotated[str | None, OutputField()] = None
-    CurrentOwnerLookupId: Annotated[str | None, OutputField(example_values=["17"])] = (
-        None
-    )
-    DueDate: Annotated[
-        str | None, OutputField(example_values=["2022-08-04T12:38:45Z"])
-    ] = None
+    CurrentOwnerLookupId: Annotated[str | None, OutputField(example_values=["17"])] = None
+    DueDate: Annotated[str | None, OutputField(example_values=["2022-08-04T12:38:45Z"])] = None
     Duration: Annotated[str | None, OutputField()] = None
     Edit: Annotated[str | None, OutputField()] = None
     EditorLookupId: Annotated[str | None, OutputField()] = None
@@ -85,34 +77,24 @@ class FieldsOutput(PermissiveActionOutput):
     ItemChildCount: Annotated[str | None, OutputField()] = None
     LinkTitle: Annotated[str | None, OutputField()] = None
     LinkTitleNoMenu: Annotated[str | None, OutputField()] = None
-    Manufacturer: Annotated[
-        str | None, OutputField(example_values=["Test-Manufacturer-Asset"])
-    ] = None
-    Model: Annotated[str | None, OutputField(example_values=["Model of the Asset"])] = (
+    Manufacturer: Annotated[str | None, OutputField(example_values=["Test-Manufacturer-Asset"])] = (
         None
     )
+    Model: Annotated[str | None, OutputField(example_values=["Model of the Asset"])] = None
     Modified: Annotated[str | None, OutputField()] = None
     OrderNumber: Annotated[str | None, OutputField(example_values=["1"])] = None
-    PreviousOwnerLookupId: Annotated[str | None, OutputField(example_values=["18"])] = (
+    PreviousOwnerLookupId: Annotated[str | None, OutputField(example_values=["18"])] = None
+    PurchaseDate: Annotated[str | None, OutputField(example_values=["2022-08-04T12:38:45Z"])] = None
+    PurchasePrice: Annotated[float | None, OutputField(example_values=[1])] = None
+    SerialNumber: Annotated[str | None, OutputField(example_values=["Test-SerialNumber-Asset"])] = (
         None
     )
-    PurchaseDate: Annotated[
-        str | None, OutputField(example_values=["2022-08-04T12:38:45Z"])
-    ] = None
-    PurchasePrice: Annotated[float | None, OutputField(example_values=[1])] = None
-    SerialNumber: Annotated[
-        str | None, OutputField(example_values=["Test-SerialNumber-Asset"])
-    ] = None
-    Status: Annotated[
-        str | None, OutputField(example_values=["Status of the Asset"])
-    ] = None
+    Status: Annotated[str | None, OutputField(example_values=["Status of the Asset"])] = None
     Title: Annotated[str | None, OutputField(example_values=["Test Title"])] = None
     TravelDuration: Annotated[str | None, OutputField(example_values=["0"])] = None
     ComplianceFlags: Annotated[str | None, OutputField(alias="_ComplianceFlags")] = None
     ComplianceTag: Annotated[str | None, OutputField(alias="_ComplianceTag")] = None
-    ComplianceTagUserId: Annotated[
-        str | None, OutputField(alias="_ComplianceTagUserId")
-    ] = None
+    ComplianceTagUserId: Annotated[str | None, OutputField(alias="_ComplianceTagUserId")] = None
     ComplianceTagWrittenTime: Annotated[
         str | None, OutputField(alias="_ComplianceTagWrittenTime")
     ] = None
@@ -136,9 +118,9 @@ class ParentreferenceOutput(PermissiveActionOutput):
 
 
 class AddItemOutput(PermissiveActionOutput):
-    odata_context: Annotated[
-        str | None, OutputField(alias="@odata.context", cef_types=["url"])
-    ] = None
+    odata_context: Annotated[str | None, OutputField(alias="@odata.context", cef_types=["url"])] = (
+        None
+    )
     odata_etag: Annotated[str | None, OutputField(alias="@odata.etag")] = None
     contentType: ContenttypeOutput
     createdBy: CreatedbyOutput
@@ -160,16 +142,12 @@ def add_item(params: AddItemParams, soar: SOARClient, asset: Asset) -> AddItemOu
     try:
         list_id = encode_path_segment(params.list)
     except ValueError as exc:
-        return ActionResult(
-            False, f"Invalid list ID: {exc}", params.model_dump(by_alias=True)
-        )
+        return ActionResult(False, f"Invalid list ID: {exc}", params.model_dump(by_alias=True))
 
     endpoint = f"/sites/{asset.site_id}/lists/{list_id}/items"
     try:
         with get_graph_client(asset) as graph:
-            response = _request_graph(
-                graph, "POST", endpoint, content=params.item.encode("utf-8")
-            )
+            response = _request_graph(graph, "POST", endpoint, content=params.item.encode("utf-8"))
     except ActionFailure as exc:
         exc.set_action_name("add_item")
         return ActionResult(False, str(exc), params.model_dump(by_alias=True))

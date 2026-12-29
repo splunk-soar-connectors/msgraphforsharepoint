@@ -50,9 +50,7 @@ def test_page_contents_rejects_repeated_next_links() -> None:
     seen_links = {"https://graph.microsoft.com/v1.0/sites?$skiptoken=repeat"}
 
     with pytest.raises(ActionFailure, match="repeated or invalid"):
-        _next_page_link(
-            "https://graph.microsoft.com/v1.0/sites?$skiptoken=repeat", seen_links
-        )
+        _next_page_link("https://graph.microsoft.com/v1.0/sites?$skiptoken=repeat", seen_links)
 
 
 def test_page_contents_accepts_a_final_page_without_next_link() -> None:

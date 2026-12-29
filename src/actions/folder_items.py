@@ -117,13 +117,9 @@ def list_folder_items(
 
     try:
         encoded_path = encode_path(params.folder_path)
-        encoded_drive_id = (
-            encode_path_segment(params.drive_id) if params.drive_id else None
-        )
+        encoded_drive_id = encode_path_segment(params.drive_id) if params.drive_id else None
     except ValueError as exc:
-        return ActionResult(
-            False, f"Invalid folder path: {exc}", params.model_dump(by_alias=True)
-        )
+        return ActionResult(False, f"Invalid folder path: {exc}", params.model_dump(by_alias=True))
 
     drive_endpoint = (
         f"/sites/{asset.site_id}/drives/{encoded_drive_id}"

@@ -17,9 +17,7 @@ from soar_sdk.asset import BaseAsset, AssetField, FieldCategory
 
 
 class Asset(BaseAsset):
-    tenant_id: str = AssetField(
-        description="Tenant ID", category=FieldCategory.CONNECTIVITY
-    )
+    tenant_id: str = AssetField(description="Tenant ID", category=FieldCategory.CONNECTIVITY)
     site_id: str | None = AssetField(
         description="SharePoint Site ID", category=FieldCategory.CONNECTIVITY
     )

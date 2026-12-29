@@ -59,15 +59,11 @@ class UserOutput(PermissiveActionOutput):
     email: str | None = OutputField(
         cef_types=["email"], example_values=["test_user@tenant-name.ontest.com"]
     )
-    id: str | None = OutputField(
-        example_values=["eeb3645f-df19-47a1-8e8c-fcd234cb5f6f"]
-    )
+    id: str | None = OutputField(example_values=["eeb3645f-df19-47a1-8e8c-fcd234cb5f6f"])
 
 
 class CreatedByUserOutput(UserOutput):
-    displayName: str | None = OutputField(
-        example_values=["Test User"], column_name="Created By"
-    )
+    displayName: str | None = OutputField(example_values=["Test User"], column_name="Created By")
 
 
 class LastModifiedByUserOutput(UserOutput):
@@ -81,9 +77,7 @@ class CreatedbyOutput(PermissiveActionOutput):
 
 
 class HashesOutput(PermissiveActionOutput):
-    quickXorHash: str | None = OutputField(
-        example_values=["EIDYEgye8dEx3XhA7xc12GqSwxk="]
-    )
+    quickXorHash: str | None = OutputField(example_values=["EIDYEgye8dEx3XhA7xc12GqSwxk="])
 
 
 class FileOutput(PermissiveActionOutput):
@@ -93,9 +87,7 @@ class FileOutput(PermissiveActionOutput):
 
 class FilesysteminfoOutput(PermissiveActionOutput):
     createdDateTime: str | None = OutputField(example_values=["2022-02-10T15:25:21Z"])
-    lastModifiedDateTime: str | None = OutputField(
-        example_values=["2022-02-10T15:25:21Z"]
-    )
+    lastModifiedDateTime: str | None = OutputField(example_values=["2022-02-10T15:25:21Z"])
 
 
 class LastmodifiedbyOutput(PermissiveActionOutput):
@@ -105,9 +97,7 @@ class LastmodifiedbyOutput(PermissiveActionOutput):
 class ParentreferenceOutput(PermissiveActionOutput):
     driveId: str | None = OutputField(
         cef_types=["sharepoint drive id"],
-        example_values=[
-            "b!6UNv3PpUOUqHgzFOO7vtQcRIK8S5WfFIuW7oFFtVOfpd0Y9Jee8LTIrExOon7Yvi"
-        ],
+        example_values=["b!6UNv3PpUOUqHgzFOO7vtQcRIK8S5WfFIuW7oFFtVOfpd0Y9Jee8LTIrExOon7Yvi"],
         column_name="Drive ID",
     )
     driveType: str | None = OutputField(example_values=["documentLibrary"])
@@ -117,9 +107,7 @@ class ParentreferenceOutput(PermissiveActionOutput):
     )
     name: str | None = OutputField(example_values=["Playbook-Folder"])
     path: str | None = OutputField(example_values=["/drive/root:/test_folder_name"])
-    siteId: str | None = OutputField(
-        example_values=["dc6f43e9-54fa-4a39-8783-314e3bbbed41"]
-    )
+    siteId: str | None = OutputField(example_values=["dc6f43e9-54fa-4a39-8783-314e3bbbed41"])
 
 
 class SharedOutput(PermissiveActionOutput):
@@ -136,9 +124,7 @@ class GetFileOutput(PermissiveActionOutput):
     )
     context: str | None = OutputField(alias="@odata.context", cef_types=["url"])
     image: ImageOutput | None = OutputField()
-    cTag: str | None = OutputField(
-        example_values=['"c:{C743B2E0-36EB-4C9A-9CE0-190C2FD4DD97},1"']
-    )
+    cTag: str | None = OutputField(example_values=['"c:{C743B2E0-36EB-4C9A-9CE0-190C2FD4DD97},1"'])
     id: str | None = OutputField(
         cef_types=["sharepoint drive item id"],
         example_values=["01SNFLYIXAWJB4P2ZWTJGJZYAZBQX5JXMX"],
@@ -146,15 +132,11 @@ class GetFileOutput(PermissiveActionOutput):
     )
     createdBy: CreatedbyOutput | None = OutputField()
     createdDateTime: str | None = OutputField(example_values=["2022-02-10T15:25:21Z"])
-    eTag: str | None = OutputField(
-        example_values=['"{C743B2E0-36EB-4C9A-9CE0-190C2FD4DD97},1"']
-    )
+    eTag: str | None = OutputField(example_values=['"{C743B2E0-36EB-4C9A-9CE0-190C2FD4DD97},1"'])
     file: FileOutput | None = OutputField()
     fileSystemInfo: FilesysteminfoOutput | None = OutputField()
     lastModifiedBy: LastmodifiedbyOutput | None = OutputField()
-    lastModifiedDateTime: str | None = OutputField(
-        example_values=["2022-02-10T15:25:21Z"]
-    )
+    lastModifiedDateTime: str | None = OutputField(example_values=["2022-02-10T15:25:21Z"])
     name: str | None = OutputField(example_values=["test_file_name.txt"])
     parentReference: ParentreferenceOutput | None = OutputField()
     shared: SharedOutput | None = OutputField()
@@ -181,20 +163,14 @@ def _download_file(client: httpx.Client, endpoint: str, destination: str) -> Non
                     or parsed.username
                     or parsed.password
                 ):
-                    raise ActionFailure(
-                        "Microsoft Graph returned an invalid download URL"
-                    )
+                    raise ActionFailure("Microsoft Graph returned an invalid download URL")
                 with (
-                    httpx.Client(
-                        timeout=30.0, verify=True, follow_redirects=True
-                    ) as download,
+                    httpx.Client(timeout=30.0, verify=True, follow_redirects=True) as download,
                     download.stream("GET", location) as file_response,
                 ):
                     if not file_response.is_success:
                         file_response.read()
-                        raise ActionFailure(
-                            "Unable to download file content from Microsoft Graph"
-                        )
+                        raise ActionFailure("Unable to download file content from Microsoft Graph")
                     with open(destination, "wb") as output:
                         for chunk in file_response.iter_bytes(chunk_size=1024 * 1024):
                             output.write(chunk)
@@ -214,7 +190,9 @@ def _download_file(client: httpx.Client, endpoint: str, destination: str) -> Non
 
 def _vault_exception_detail(exc: Exception) -> str:
     error_code = None
-    error_message = "Unknown error occurred. Please check the asset configuration and|or action parameters"
+    error_message = (
+        "Unknown error occurred. Please check the asset configuration and|or action parameters"
+    )
     try:
         if len(exc.args) > 1:
             error_code, error_message = exc.args[:2]
@@ -262,9 +240,7 @@ def get_file(params: GetFileParams, soar: SOARClient, asset: Asset) -> GetFileOu
         return ActionResult(False, str(exc), params.model_dump(by_alias=True))
     temporary_path: str | None = None
     try:
-        descriptor, temporary_path = tempfile.mkstemp(
-            dir=soar.vault.get_vault_tmp_dir()
-        )
+        descriptor, temporary_path = tempfile.mkstemp(dir=soar.vault.get_vault_tmp_dir())
         os.close(descriptor)
         with get_graph_client(asset) as graph:
             metadata = _request_graph(graph, "GET", metadata_endpoint)

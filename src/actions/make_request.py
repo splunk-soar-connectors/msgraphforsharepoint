@@ -90,9 +90,7 @@ def _build_request(params: GraphMakeRequestParams) -> httpx.Request:
     if params.timeout is not None and params.timeout <= 0:
         raise ActionFailure("Timeout must be greater than zero")
 
-    headers = httpx.Headers(
-        {"Accept": "application/json", "Content-Type": "application/json"}
-    )
+    headers = httpx.Headers({"Accept": "application/json", "Content-Type": "application/json"})
     if params.headers:
         custom_headers = _json_object(params.headers, "Headers")
         if not all(isinstance(value, str) for value in custom_headers.values()):
@@ -106,9 +104,7 @@ def _build_request(params: GraphMakeRequestParams) -> httpx.Request:
             "connection",
         }
         if any(key.lower() in reserved_headers for key in custom_headers):
-            raise ActionFailure(
-                "Authentication, routing and framing headers cannot be overridden"
-            )
+            raise ActionFailure("Authentication, routing and framing headers cannot be overridden")
         headers.update(custom_headers)
 
     root_url = GRAPH_BASE_URL.removesuffix("/v1.0")
@@ -122,9 +118,7 @@ def _build_request(params: GraphMakeRequestParams) -> httpx.Request:
                 raise ActionFailure("Query parameters contain invalid JSON") from error
             query = httpx.QueryParams(raw_query.lstrip("?"))
         if not isinstance(query, dict | httpx.QueryParams):
-            raise ActionFailure(
-                "Query parameters must be a JSON object or query string"
-            )
+            raise ActionFailure("Query parameters must be a JSON object or query string")
         url = url.copy_merge_params(query)
 
     body = params.body
@@ -171,6 +165,4 @@ def make_request(
         failure.set_action_name("make_request")
         return ActionResult(False, str(failure), params.model_dump(by_alias=True))
 
-    return MakeRequestOutput(
-        status_code=response.status_code, response_body=response.text
-    )
+    return MakeRequestOutput(status_code=response.status_code, response_body=response.text)

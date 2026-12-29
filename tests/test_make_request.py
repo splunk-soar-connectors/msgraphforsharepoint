@@ -40,15 +40,11 @@ def request(**overrides: object) -> httpx.Request:
     ["/v1.0/sites/root", "v1.0/sites/root", " /v1.0/sites/root "],
 )
 def test_accepts_versioned_relative_paths(endpoint: str) -> None:
-    assert str(request(endpoint=endpoint).url) == (
-        "https://graph.microsoft.com/v1.0/sites/root"
-    )
+    assert str(request(endpoint=endpoint).url) == ("https://graph.microsoft.com/v1.0/sites/root")
 
 
 def test_accepts_beta_paths() -> None:
-    assert str(request(endpoint="/beta/users").url) == (
-        "https://graph.microsoft.com/beta/users"
-    )
+    assert str(request(endpoint="/beta/users").url) == ("https://graph.microsoft.com/beta/users")
 
 
 @pytest.mark.parametrize(
@@ -174,9 +170,7 @@ def test_rejects_invalid_json_body(body: str) -> None:
 
 
 def test_non_json_body_is_utf8_encoded() -> None:
-    actual = request(
-        headers='{"Content-Type": "text/plain; charset=utf-8"}', body="你好"
-    )
+    actual = request(headers='{"Content-Type": "text/plain; charset=utf-8"}', body="你好")
     assert actual.content == "你好".encode()
 
 
@@ -193,9 +187,7 @@ def test_request_failures_are_converted_to_sanitized_action_errors(
 ) -> None:
     failure = _request_failure(error)
 
-    assert str(failure) == (
-        f"Action failure: Microsoft Graph request failed ({error_type})"
-    )
+    assert str(failure) == (f"Action failure: Microsoft Graph request failed ({error_type})")
     assert "private" not in str(failure)
 
 

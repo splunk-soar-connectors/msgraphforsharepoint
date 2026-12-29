@@ -33,9 +33,7 @@ class DriveChildrenSummary(ActionOutput):
 
 
 class HashesOutput(PermissiveActionOutput):
-    quickXorHash: str | None = OutputField(
-        example_values=["8JpxaQB3wX1/FkQ5Gt3prUbUUFU="]
-    )
+    quickXorHash: str | None = OutputField(example_values=["8JpxaQB3wX1/FkQ5Gt3prUbUUFU="])
 
 
 class FileOutput(PermissiveActionOutput):
@@ -82,9 +80,7 @@ class LastModifiedByOutput(PermissiveActionOutput):
 
 
 class ParentReferenceOutput(PermissiveActionOutput):
-    driveId: str | None = OutputField(
-        cef_types=["sharepoint drive id"], column_name="Drive ID"
-    )
+    driveId: str | None = OutputField(cef_types=["sharepoint drive id"], column_name="Drive ID")
     driveType: str | None = OutputField()
     id: str | None = OutputField(cef_types=["sharepoint drive item id"])
     name: str | None = OutputField()
@@ -143,9 +139,7 @@ def list_drive_children(
     try:
         endpoint = drive_children_endpoint(str(asset.site_id), params.drive_id)
     except ValueError as exc:
-        return ActionResult(
-            False, f"Invalid drive ID: {exc}", params.model_dump(by_alias=True)
-        )
+        return ActionResult(False, f"Invalid drive ID: {exc}", params.model_dump(by_alias=True))
     try:
         with get_graph_client(asset) as graph:
             children = _paginate(graph, endpoint)

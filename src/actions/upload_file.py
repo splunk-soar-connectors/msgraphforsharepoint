@@ -90,9 +90,7 @@ def _upload_endpoint(
     return f"{root}/root:/{destination}:/content"
 
 
-def _file_chunks(
-    file_object: BinaryIO, chunk_size: int = _UPLOAD_CHUNK_SIZE
-) -> Iterator[bytes]:
+def _file_chunks(file_object: BinaryIO, chunk_size: int = _UPLOAD_CHUNK_SIZE) -> Iterator[bytes]:
     """Yield bounded chunks so uploads do not read the whole attachment into memory."""
     while chunk := file_object.read(chunk_size):
         yield chunk
@@ -114,9 +112,7 @@ class _ReplayableFileChunks:
             yield from _file_chunks(file_object, self._chunk_size)
 
 
-def upload_file(
-    params: UploadFileParams, soar: SOARClient, asset: Asset
-) -> UploadFileOutput:
+def upload_file(params: UploadFileParams, soar: SOARClient, asset: Asset) -> UploadFileOutput:
     """Upload a SOAR vault attachment to a SharePoint document library."""
     if not asset.site_id:
         return ActionResult(
@@ -155,9 +151,7 @@ def upload_file(
         )
 
     try:
-        endpoint = _upload_endpoint(
-            asset.site_id, params.drive_id, params.file_path, file_name
-        )
+        endpoint = _upload_endpoint(asset.site_id, params.drive_id, params.file_path, file_name)
     except ValueError as exc:
         return ActionResult(False, str(exc), params.model_dump(by_alias=True))
 

@@ -52,9 +52,7 @@ def _file_endpoint(
     return metadata_endpoint, encoded_name
 
 
-def remove_file(
-    params: RemoveFileParams, soar: SOARClient, asset: Asset
-) -> list[ActionOutput]:
+def remove_file(params: RemoveFileParams, soar: SOARClient, asset: Asset) -> list[ActionOutput]:
     """Delete a file using the legacy metadata endpoint and success message."""
     if not asset.site_id:
         return ActionResult(

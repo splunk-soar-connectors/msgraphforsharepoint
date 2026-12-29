@@ -32,9 +32,7 @@ class RemoveFolderParams(Params):
     )
 
 
-def remove_folder(
-    params: RemoveFolderParams, soar: SOARClient, asset: Asset
-) -> list[ActionOutput]:
+def remove_folder(params: RemoveFolderParams, soar: SOARClient, asset: Asset) -> list[ActionOutput]:
     """Delete a folder using the legacy root path and success message."""
     if not asset.site_id:
         return ActionResult(
@@ -47,19 +45,13 @@ def remove_folder(
     try:
         encoded_path = encode_path(params.folder_path)
     except ValueError as exc:
-        return ActionResult(
-            False, f"Invalid folder path: {exc}", params.model_dump(by_alias=True)
-        )
+        return ActionResult(False, f"Invalid folder path: {exc}", params.model_dump(by_alias=True))
     if params.drive_id:
         try:
             encode_path_segment(params.drive_id)
         except ValueError as exc:
-            return ActionResult(
-                False, f"Invalid drive id: {exc}", params.model_dump(by_alias=True)
-            )
-    endpoint = (
-        f"{drive_root_endpoint(asset.site_id, params.drive_id)}/root:/{encoded_path}"
-    )
+            return ActionResult(False, f"Invalid drive id: {exc}", params.model_dump(by_alias=True))
+    endpoint = f"{drive_root_endpoint(asset.site_id, params.drive_id)}/root:/{encoded_path}"
     try:
         with get_graph_client(asset) as graph:
             _request_graph(graph, "DELETE", endpoint)

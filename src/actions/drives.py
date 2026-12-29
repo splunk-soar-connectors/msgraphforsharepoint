@@ -67,9 +67,7 @@ class LastModifiedByOutput(PermissiveActionOutput):
 
 
 class ListDrivesOutput(PermissiveActionOutput):
-    name: str | None = OutputField(
-        example_values=["Custom Library"], column_name="Drive Name"
-    )
+    name: str | None = OutputField(example_values=["Custom Library"], column_name="Drive Name")
     id: str | None = OutputField(column_name="Drive ID")
     owner: OwnerOutput | None = OutputField()
     quota: QuotaOutput | None = OutputField()
@@ -86,9 +84,7 @@ class ListDrivesParams(Params):
     limit: float | None = Param(description="Maximum number of drives to return")
 
 
-def list_drives(
-    params: ListDrivesParams, soar: SOARClient, asset: Asset
-) -> list[ListDrivesOutput]:
+def list_drives(params: ListDrivesParams, soar: SOARClient, asset: Asset) -> list[ListDrivesOutput]:
     """List drives for the configured SharePoint site."""
     if not asset.site_id:
         return ActionResult(

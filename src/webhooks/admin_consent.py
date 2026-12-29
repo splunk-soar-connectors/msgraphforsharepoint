@@ -50,7 +50,5 @@ def register_webhooks(app: App) -> None:
             "error_description": error_description,
         }
         if error:
-            return WebhookResponse.text_response(
-                error_description or "", status_code=401
-            )
+            return WebhookResponse.text_response(error_description or "", status_code=401)
         return WebhookResponse.text_response("You can now close this page")

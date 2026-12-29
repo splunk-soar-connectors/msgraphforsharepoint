@@ -64,9 +64,7 @@ class _GraphAuth(httpx.Auth):
         ):
             raise ActionFailure("Rejected request URL outside Microsoft Graph")
 
-    def auth_flow(
-        self, request: httpx.Request
-    ) -> Generator[httpx.Request, httpx.Response]:
+    def auth_flow(self, request: httpx.Request) -> Generator[httpx.Request, httpx.Response]:
         self._validate_request_url(request)
         token: OAuthToken = self._flow.get_token()
         request.headers["Authorization"] = f"Bearer {token.access_token}"

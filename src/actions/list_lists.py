@@ -89,15 +89,11 @@ class ListListsOutput(PermissiveActionOutput):
     parentReference: ParentreferenceOutput
     webUrl: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://test-tenant-name.sharepoint.com/sites/SiteName/Lists/ListName"
-        ],
+        example_values=["https://test-tenant-name.sharepoint.com/sites/SiteName/Lists/ListName"],
     )
 
 
-def list_lists(
-    params: ListListsParams, soar: SOARClient, asset: Asset
-) -> list[ListListsOutput]:
+def list_lists(params: ListListsParams, soar: SOARClient, asset: Asset) -> list[ListListsOutput]:
     """List SharePoint lists and set the legacy `lists_count` summary."""
     if not asset.site_id:
         return ActionResult(

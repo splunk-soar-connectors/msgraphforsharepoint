@@ -77,9 +77,7 @@ class LastmodifiedbyOutput(PermissiveActionOutput):
 
 class SharepointidsOutput(PermissiveActionOutput):
     listId: str = OutputField(example_values=["498fd15d-ef79-4c0b-8ac4-c4ea27ed8be2"])
-    listItemUniqueId: str = OutputField(
-        example_values=["916162a1-5e65-41c9-9ebe-a4bb86d8d76d"]
-    )
+    listItemUniqueId: str = OutputField(example_values=["916162a1-5e65-41c9-9ebe-a4bb86d8d76d"])
     siteId: str = OutputField(example_values=["dc6f43e9-54fa-4a39-8783-314e3bbbed41"])
     siteUrl: str = OutputField(
         cef_types=["url"], example_values=["https://test.sharepoint.com/sites/TestSite"]
@@ -109,15 +107,11 @@ class CreateFolderOutput(PermissiveActionOutput):
         alias="@odata.etag",
         example_values=['"{24A7DBF0-E193-4E0A-A960-ECF5DB994FFF},1"'],
     )
-    cTag: str = OutputField(
-        example_values=['"c:{24A7DBF0-E193-4E0A-A960-ECF5DB994FFF},0"']
-    )
+    cTag: str = OutputField(example_values=['"c:{24A7DBF0-E193-4E0A-A960-ECF5DB994FFF},0"'])
     commentSettings: CommentsettingsOutput
     createdBy: CreatedbyOutput
     createdDateTime: str = OutputField(example_values=["2023-10-25T08:55:48Z"])
-    eTag: str = OutputField(
-        example_values=['"{24A7DBF0-E193-4E0A-A960-ECF5DB994FFF},1"']
-    )
+    eTag: str = OutputField(example_values=['"{24A7DBF0-E193-4E0A-A960-ECF5DB994FFF},1"'])
     fileSystemInfo: FilesysteminfoOutput
     folder: FolderOutput
     folder_name: str = OutputField(column_name="Created Folder Name")
@@ -134,9 +128,7 @@ class CreateFolderOutput(PermissiveActionOutput):
     size: float = OutputField(example_values=[0])
 
 
-def create_folder(
-    params: CreateFolderParams, soar: SOARClient, asset: Asset
-) -> CreateFolderOutput:
+def create_folder(params: CreateFolderParams, soar: SOARClient, asset: Asset) -> CreateFolderOutput:
     """Create a folder and return the Graph response as legacy data."""
     try:
         parent_item_id = encode_path_segment(params.parent_item_id)
@@ -148,9 +140,7 @@ def create_folder(
     try:
         drive_endpoint = drive_root_endpoint(str(asset.site_id), params.drive_id)
     except ValueError as exc:
-        return ActionResult(
-            False, f"Invalid drive ID: {exc}", params.model_dump(by_alias=True)
-        )
+        return ActionResult(False, f"Invalid drive ID: {exc}", params.model_dump(by_alias=True))
     endpoint = f"{drive_endpoint}/items/{parent_item_id}/children"
     request_body = {
         "name": params.folder_name,
@@ -160,14 +150,10 @@ def create_folder(
 
     try:
         with get_graph_client(asset) as graph:
-            response = _request_graph(
-                graph, "POST", endpoint, content=json.dumps(request_body)
-            )
+            response = _request_graph(graph, "POST", endpoint, content=json.dumps(request_body))
     except ActionFailure as exc:
         exc.set_action_name("create_folder")
         return ActionResult(False, str(exc), params.model_dump(by_alias=True))
 
     soar.set_message("Successfully created a folder")
-    return CreateFolderOutput.model_validate(
-        {**response, "folder_name": params.folder_name}
-    )
+    return CreateFolderOutput.model_validate({**response, "folder_name": params.folder_name})

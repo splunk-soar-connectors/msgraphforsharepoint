@@ -56,9 +56,7 @@ class ListSitesOutput(PermissiveActionOutput):
         column_name="Sharepoint Site ID",
     )
     isPersonalSite: bool
-    lastModifiedDateTime: str = OutputField(
-        example_values=["2022-02-16T12:12:25.9162131Z"]
-    )
+    lastModifiedDateTime: str = OutputField(example_values=["2022-02-16T12:12:25.9162131Z"])
     name: str = OutputField(example_values=["Test Site Name"])
     siteCollection: SitecollectionOutput
     webUrl: str = OutputField(
@@ -67,9 +65,7 @@ class ListSitesOutput(PermissiveActionOutput):
     )
 
 
-def list_sites(
-    params: ListSitesParams, soar: SOARClient, asset: Asset
-) -> list[ListSitesOutput]:
+def list_sites(params: ListSitesParams, soar: SOARClient, asset: Asset) -> list[ListSitesOutput]:
     """Return SharePoint sites and the legacy `sites_count` summary."""
 
     try:

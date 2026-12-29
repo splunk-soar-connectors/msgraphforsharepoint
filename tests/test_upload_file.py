@@ -38,9 +38,7 @@ def test_upload_endpoint_targets_default_drive_library_root() -> None:
 
 def test_upload_endpoint_targets_drive_and_encoded_folder_path() -> None:
     assert (
-        _upload_endpoint(
-            "site-id", "drive-id", "Shared Documents/Reports", "Q1 report.pdf"
-        )
+        _upload_endpoint("site-id", "drive-id", "Shared Documents/Reports", "Q1 report.pdf")
         == "/sites/site-id/drives/drive-id/root:/Shared%20Documents/Reports/Q1%20report.pdf:/content"
     )
 
@@ -105,9 +103,7 @@ def test_upload_body_can_be_replayed_after_unauthorized_response() -> None:
                 response = client.put(
                     f"http://127.0.0.1:{server.server_port}/upload",
                     headers={"Content-Length": str(len(content))},
-                    content=_ReplayableFileChunks(
-                        lambda: file_path.open("rb"), chunk_size=5
-                    ),
+                    content=_ReplayableFileChunks(lambda: file_path.open("rb"), chunk_size=5),
                 )
         finally:
             server.shutdown()

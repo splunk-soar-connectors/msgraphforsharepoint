@@ -115,9 +115,7 @@ class CreatedbyOutput(PermissiveActionOutput):
 
 class ContenttypeOutput(PermissiveActionOutput):
     id: str = OutputField(
-        example_values=[
-            "0x01008C9AE9AA9A043D48B717AB18E1E7180E00F8FCD4A1A57C3043B42193515148F5EC"
-        ]
+        example_values=["0x01008C9AE9AA9A043D48B717AB18E1E7180E00F8FCD4A1A57C3043B42193515148F5EC"]
     )
     name: str = OutputField(example_values=["Item"])
 
@@ -132,55 +130,43 @@ class FieldsOutput(PermissiveActionOutput):
     etag: Annotated[str | None, OutputField(alias="@odata.etag")] = None
     AppAuthorLookupId: Annotated[str | None, OutputField(example_values=["8"])] = None
     AppEditorLookupId: Annotated[str | None, OutputField(example_values=["8"])] = None
-    ApplicationDate: Annotated[
-        str | None, OutputField(example_values=["2022-02-03T08:00:00Z"])
-    ] = None
+    ApplicationDate: Annotated[str | None, OutputField(example_values=["2022-02-03T08:00:00Z"])] = (
+        None
+    )
     Attachments: Annotated[bool | None, OutputField()] = None
     AuthorLookupId: Annotated[str | None, OutputField(example_values=["9"])] = None
     ContentType: Annotated[str | None, OutputField(example_values=["Item"])] = None
     Conversation: Annotated[
         str | None, OutputField(example_values=["I'd like access, please."])
     ] = None
-    Created: Annotated[
-        str | None, OutputField(example_values=["2022-02-08T12:29:27Z"])
-    ] = None
+    Created: Annotated[str | None, OutputField(example_values=["2022-02-08T12:29:27Z"])] = None
     Edit: Annotated[str | None, OutputField()] = None
     EditorLookupId: Annotated[str | None, OutputField(example_values=["9"])] = None
     FolderChildCount: Annotated[str | None, OutputField(example_values=["0"])] = None
-    InterviewDate: Annotated[
-        str | None, OutputField(example_values=["2022-02-28T11:30:00Z"])
-    ] = None
+    InterviewDate: Annotated[str | None, OutputField(example_values=["2022-02-28T11:30:00Z"])] = (
+        None
+    )
     Interviewers: Annotated[list[InterviewersOutput] | None, OutputField()] = None
     ItemChildCount: Annotated[str | None, OutputField(example_values=["0"])] = None
     LinkTitle: Annotated[str | None, OutputField(example_values=["List Item 1"])] = None
-    LinkTitleNoMenu: Annotated[
-        str | None, OutputField(example_values=["List Item 1"])
-    ] = None
-    Modified: Annotated[
-        str | None, OutputField(example_values=["2022-02-08T12:29:27Z"])
-    ] = None
+    LinkTitleNoMenu: Annotated[str | None, OutputField(example_values=["List Item 1"])] = None
+    Modified: Annotated[str | None, OutputField(example_values=["2022-02-08T12:29:27Z"])] = None
     Notes: Annotated[str | None, OutputField(example_values=["Test Notes"])] = None
-    PermissionLevelRequested: Annotated[
-        float | None, OutputField(example_values=[8])
-    ] = None
-    PhoneScreenDate: Annotated[
-        str | None, OutputField(example_values=["2022-02-15T14:00:00Z"])
-    ] = None
-    PhoneScreenerLookupId: Annotated[str | None, OutputField(example_values=["17"])] = (
+    PermissionLevelRequested: Annotated[float | None, OutputField(example_values=[8])] = None
+    PhoneScreenDate: Annotated[str | None, OutputField(example_values=["2022-02-15T14:00:00Z"])] = (
         None
     )
+    PhoneScreenerLookupId: Annotated[str | None, OutputField(example_values=["17"])] = None
     Position: Annotated[str | None, OutputField(example_values=["Designer"])] = None
     Progress: Annotated[str | None, OutputField(example_values=["Active"])] = None
     PropagateAcl: Annotated[bool | None, OutputField(example_values=[False])] = None
     RecruiterLookupId: Annotated[str | None, OutputField(example_values=["19"])] = None
     ReqByUserLookupId: Annotated[str | None, OutputField(example_values=["10"])] = None
     ReqForUserLookupId: Annotated[str | None, OutputField(example_values=["10"])] = None
-    RequestDate: Annotated[
-        str | None, OutputField(example_values=["2022-08-04T12:14:03Z"])
-    ] = None
-    RequestedByDisplayNameDisp: Annotated[
-        str | None, OutputField(example_values=["Test User"])
-    ] = None
+    RequestDate: Annotated[str | None, OutputField(example_values=["2022-08-04T12:14:03Z"])] = None
+    RequestedByDisplayNameDisp: Annotated[str | None, OutputField(example_values=["Test User"])] = (
+        None
+    )
     RequestedForDisplayNameDisp: Annotated[
         str | None, OutputField(example_values=["Test User"])
     ] = None
@@ -188,9 +174,7 @@ class FieldsOutput(PermissiveActionOutput):
     Title: Annotated[str | None, OutputField(example_values=["List Item 1"])] = None
     ComplianceFlags: Annotated[str | None, OutputField(alias="_ComplianceFlags")] = None
     ComplianceTag: Annotated[str | None, OutputField(alias="_ComplianceTag")] = None
-    ComplianceTagUserId: Annotated[
-        str | None, OutputField(alias="_ComplianceTagUserId")
-    ] = None
+    ComplianceTagUserId: Annotated[str | None, OutputField(alias="_ComplianceTagUserId")] = None
     ComplianceTagWrittenTime: Annotated[
         str | None, OutputField(alias="_ComplianceTagWrittenTime")
     ] = None
@@ -305,16 +289,12 @@ def get_list(params: GetListParams, soar: SOARClient, asset: Asset) -> GetListOu
     try:
         encoded_list_id = encode_path_segment(params.list)
     except ValueError as exc:
-        return ActionResult(
-            False, f"Invalid list ID: {exc}", params.model_dump(by_alias=True)
-        )
+        return ActionResult(False, f"Invalid list ID: {exc}", params.model_dump(by_alias=True))
 
     endpoint = f"/sites/{asset.site_id}/lists/{encoded_list_id}"
     try:
         with get_graph_client(asset) as graph:
-            list_info = _request_graph(
-                graph, "GET", endpoint, params={"expand": "columns"}
-            )
+            list_info = _request_graph(graph, "GET", endpoint, params={"expand": "columns"})
             items = _paginate(
                 graph,
                 f"{endpoint}/items",

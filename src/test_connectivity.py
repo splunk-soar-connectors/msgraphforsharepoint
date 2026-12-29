@@ -36,9 +36,7 @@ ADMIN_CONSENT_STATE_KEY = "msgraphforsharepoint_admin_consent_result"
 logger = getLogger()
 
 
-def run_test_connectivity(
-    soar: SOARClient, asset: Asset, *, consent_callback_url: str
-) -> None:
+def run_test_connectivity(soar: SOARClient, asset: Asset, *, consent_callback_url: str) -> None:
     """Complete the legacy admin-consent flow, then request the Graph endpoint."""
     if not asset.admin_consent:
         logger.progress("Getting App REST endpoint URL")
